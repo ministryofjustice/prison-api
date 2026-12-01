@@ -18,8 +18,3 @@ data class TeamExport(
   val agencyLocationId: String?,
   val queueClusterId: Long?,
 )
-
-data class TeamExportPage(
-  val content: List<TeamExport>,
-  val nextAfterTeamId: Long?,
-)

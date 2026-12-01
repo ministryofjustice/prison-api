@@ -1,25 +1,13 @@
 package uk.gov.justice.hmpps.prison.service
 
-import org.springframework.data.domain.PageRequest
 import org.springframework.stereotype.Service
 import uk.gov.justice.hmpps.prison.api.model.TeamExport
-import uk.gov.justice.hmpps.prison.api.model.TeamExportPage
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.TeamExportProjection
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.TeamRepository
-import java.time.LocalDateTime
 
 @Service
 class TeamExportService(private val repository: TeamRepository) {
-  fun getTeams(afterTeamId: Long?, from: LocalDateTime?, to: LocalDateTime?, size: Int): TeamExportPage {
-    val pageable = PageRequest.of(0, size + 1)
-    val rows = if (from != null && to != null) {
-      repository.findTeamsForExport(afterTeamId ?: Long.MIN_VALUE, from, to, pageable)
-    } else {
-      repository.findTeamsForExport(afterTeamId ?: Long.MIN_VALUE, pageable)
-    }
-    val content = rows.take(size).map(TeamExportProjection::toDto)
-    return TeamExportPage(content, if (rows.size > size) content.last().teamId else null)
-  }
+  fun getTeams(): List<TeamExport> = repository.findTeamsForExport().map(TeamExportProjection::toDto)
 }
 
 private fun TeamExportProjection.toDto() = TeamExport(
