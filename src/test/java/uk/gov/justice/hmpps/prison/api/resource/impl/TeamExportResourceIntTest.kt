@@ -210,6 +210,21 @@ class TeamExportResourceIntTest : ResourceTest() {
     }
   }
 
+  @Test
+  fun `rejects timestamps with offsets or time zones`() {
+    listOf(
+      "2020-01-03T00:00:00Z" to "2020-01-04T00:00:00",
+      "2020-01-03T00:00:00" to "2020-01-04T00:00:00Z",
+      "2020-01-03T00:00:00+01:00" to "2020-01-04T00:00:00",
+      "2020-01-03T00:00:00" to "2020-01-04T00:00:00-01:00",
+      "2020-01-03T00:00:00+01:00[Europe/London]" to "2020-01-04T00:00:00",
+    ).forEach { (from, to) ->
+      webTestClient.get().uri("/api/nomis-exit/teams?from={from}&to={to}", from, to)
+        .headers(setAuthorisation(role))
+        .exchange().expectStatus().isBadRequest
+    }
+  }
+
   private fun getPage(query: String): TeamExportPage = webTestClient.get()
     .uri("/api/nomis-exit/teams$query")
     .headers(setAuthorisation(role))

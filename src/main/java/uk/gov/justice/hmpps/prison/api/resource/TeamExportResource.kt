@@ -6,7 +6,6 @@ import io.swagger.v3.oas.annotations.media.Content
 import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.tags.Tag
-import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
@@ -18,6 +17,7 @@ import uk.gov.justice.hmpps.prison.core.SlowReportQuery
 import uk.gov.justice.hmpps.prison.service.BadRequestException
 import uk.gov.justice.hmpps.prison.service.TeamExportService
 import java.time.LocalDateTime
+import java.time.format.DateTimeParseException
 
 @RestController
 @Tag(name = "nomis-exit")
@@ -49,17 +49,25 @@ class TeamExportResource(private val service: TeamExportService) {
     @Parameter(description = "Maximum records per page, between 1 and 1000")
     size: Int,
     @RequestParam(required = false)
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @Parameter(description = "Inclusive creation or modification timestamp, without timezone")
-    from: LocalDateTime?,
+    @Parameter(description = "Inclusive ISO local creation or modification timestamp, without timezone or offset", example = "2026-01-02T00:00:00")
+    from: String?,
     @RequestParam(required = false)
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    @Parameter(description = "Exclusive creation or modification timestamp, without timezone")
-    to: LocalDateTime?,
+    @Parameter(description = "Exclusive ISO local creation or modification timestamp, without timezone or offset", example = "2026-01-03T00:00:00")
+    to: String?,
   ): TeamExportPage {
-    if (size !in 1..1000 || (from == null) != (to == null) || (from != null && to != null && !from.isBefore(to))) {
+    val fromDate = parseLocalDateTime(from)
+    val toDate = parseLocalDateTime(to)
+    if (size !in 1..1000 || (fromDate == null) != (toDate == null) || (fromDate != null && toDate != null && !fromDate.isBefore(toDate))) {
       throw BadRequestException("Size must be 1 to 1000 and from/to must be an increasing pair")
     }
-    return service.getTeams(afterTeamId, from, to, size)
+    return service.getTeams(afterTeamId, fromDate, toDate, size)
+  }
+
+  private fun parseLocalDateTime(value: String?): LocalDateTime? = value?.let {
+    try {
+      LocalDateTime.parse(it)
+    } catch (_: DateTimeParseException) {
+      throw BadRequestException("from/to must be ISO local date-times without a timezone or offset")
+    }
   }
 }
