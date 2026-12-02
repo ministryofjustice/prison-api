@@ -1,4 +1,4 @@
-package uk.gov.justice.hmpps.prison.api.resource
+package uk.gov.justice.hmpps.prison.api.resource.finance
 
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
@@ -21,7 +21,8 @@ import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.hmpps.prison.api.model.ErrorResponse
 import uk.gov.justice.hmpps.prison.api.model.TransferTransaction
 import uk.gov.justice.hmpps.prison.api.model.TransferTransactionDetail
-import uk.gov.justice.hmpps.prison.service.FinanceService
+import uk.gov.justice.hmpps.prison.api.resource.NomisApiV1Resource
+import uk.gov.justice.hmpps.prison.service.finance.FinanceService
 import uk.gov.justice.hmpps.prison.util.ResourceUtils
 
 @RestController

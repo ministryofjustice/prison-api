@@ -1,4 +1,4 @@
-package uk.gov.justice.hmpps.prison.service
+package uk.gov.justice.hmpps.prison.service.finance
 
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
@@ -15,9 +15,9 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-import uk.gov.justice.hmpps.prison.api.resource.AddHoldTransaction
-import uk.gov.justice.hmpps.prison.api.resource.ReleaseHoldAndCreateTransaction
-import uk.gov.justice.hmpps.prison.api.resource.ReleaseHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.AddHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.ReleaseHoldAndCreateTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.ReleaseHoldTransaction
 import uk.gov.justice.hmpps.prison.repository.FinanceRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.model.AccountCode
 import uk.gov.justice.hmpps.prison.repository.jpa.model.AgencyLocation

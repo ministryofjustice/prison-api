@@ -1,4 +1,4 @@
-package uk.gov.justice.hmpps.prison.service
+package uk.gov.justice.hmpps.prison.service.finance
 
 import jakarta.validation.ValidationException
 import org.springframework.dao.DuplicateKeyException
@@ -20,6 +20,8 @@ import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderBookingRepo
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderSubAccountRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderTransactionRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderTrustAccountRepository
+import uk.gov.justice.hmpps.prison.service.EntityNotFoundException
+import uk.gov.justice.hmpps.prison.service.OffenderDamageObligationService
 import uk.gov.justice.hmpps.prison.util.MoneySupport
 import uk.gov.justice.hmpps.prison.util.MoneySupport.toMoneyScale
 import uk.gov.justice.hmpps.prison.values.AccountCode

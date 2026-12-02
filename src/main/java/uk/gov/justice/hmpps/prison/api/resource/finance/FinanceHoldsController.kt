@@ -1,4 +1,4 @@
-package uk.gov.justice.hmpps.prison.api.resource
+package uk.gov.justice.hmpps.prison.api.resource.finance
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import io.swagger.v3.oas.annotations.Operation
@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.hmpps.prison.api.model.ErrorResponse
 import uk.gov.justice.hmpps.prison.api.model.v1.Transaction
 import uk.gov.justice.hmpps.prison.core.ProxyUser
-import uk.gov.justice.hmpps.prison.service.FinanceHoldsService
+import uk.gov.justice.hmpps.prison.service.finance.FinanceHoldsService
 
 @RestController
 @Tag(name = "canteen-funds-api")

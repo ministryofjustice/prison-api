@@ -1,13 +1,13 @@
-package uk.gov.justice.hmpps.prison.service
+package uk.gov.justice.hmpps.prison.service.finance
 
 import jakarta.validation.ValidationException
 import org.springframework.dao.DuplicateKeyException
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import uk.gov.justice.hmpps.prison.api.resource.AddHoldTransaction
-import uk.gov.justice.hmpps.prison.api.resource.HoldDetails
-import uk.gov.justice.hmpps.prison.api.resource.ReleaseHoldAndCreateTransaction
-import uk.gov.justice.hmpps.prison.api.resource.ReleaseHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.AddHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.HoldDetails
+import uk.gov.justice.hmpps.prison.api.resource.finance.ReleaseHoldAndCreateTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.ReleaseHoldTransaction
 import uk.gov.justice.hmpps.prison.repository.FinanceRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.model.OffenderBooking
 import uk.gov.justice.hmpps.prison.repository.jpa.model.OffenderSubAccount
@@ -24,6 +24,7 @@ import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderTransaction
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderTrustAccountRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.TransactionTypeRepository
 import uk.gov.justice.hmpps.prison.repository.v1.FinanceV1Repository
+import uk.gov.justice.hmpps.prison.service.EntityNotFoundException
 import uk.gov.justice.hmpps.prison.util.MoneySupport.penceToPounds
 import uk.gov.justice.hmpps.prison.values.AccountCode
 import java.math.BigDecimal
