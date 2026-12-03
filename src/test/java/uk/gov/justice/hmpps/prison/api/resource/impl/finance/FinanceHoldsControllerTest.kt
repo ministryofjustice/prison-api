@@ -1,4 +1,4 @@
-package uk.gov.justice.hmpps.prison.api.resource.impl
+package uk.gov.justice.hmpps.prison.api.resource.impl.finance
 
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Nested
@@ -8,9 +8,10 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import org.springframework.http.MediaType.APPLICATION_JSON_VALUE
 import org.springframework.test.context.bean.override.mockito.MockitoBean
-import uk.gov.justice.hmpps.prison.api.resource.AddHoldTransaction
-import uk.gov.justice.hmpps.prison.api.resource.ReleaseHoldAndCreateTransaction
-import uk.gov.justice.hmpps.prison.api.resource.ReleaseHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.AddHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.ReleaseHoldAndCreateTransaction
+import uk.gov.justice.hmpps.prison.api.resource.finance.ReleaseHoldTransaction
+import uk.gov.justice.hmpps.prison.api.resource.impl.ResourceTest
 import uk.gov.justice.hmpps.prison.repository.jpa.model.OffenderSubAccount
 import uk.gov.justice.hmpps.prison.repository.jpa.model.OffenderSubAccountId
 import uk.gov.justice.hmpps.prison.repository.jpa.model.OffenderTransaction

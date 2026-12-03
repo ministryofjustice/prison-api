@@ -1,4 +1,4 @@
-package uk.gov.justice.hmpps.prison.service
+package uk.gov.justice.hmpps.prison.service.finance
 
 import org.assertj.core.api.Assertions
 import org.assertj.core.api.Assertions.assertThat
@@ -38,6 +38,8 @@ import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderBookingRepo
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderSubAccountRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderTransactionRepository
 import uk.gov.justice.hmpps.prison.repository.jpa.repository.OffenderTrustAccountRepository
+import uk.gov.justice.hmpps.prison.service.EntityNotFoundException
+import uk.gov.justice.hmpps.prison.service.OffenderDamageObligationService
 import uk.gov.justice.hmpps.prison.util.MoneySupport
 import uk.gov.justice.hmpps.prison.values.Currency
 import java.math.BigDecimal
