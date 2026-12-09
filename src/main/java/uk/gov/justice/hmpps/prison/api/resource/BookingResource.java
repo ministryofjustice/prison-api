@@ -48,6 +48,7 @@ import uk.gov.justice.hmpps.prison.api.model.ErrorResponse;
 import uk.gov.justice.hmpps.prison.api.model.FixedTermRecallDetails;
 import uk.gov.justice.hmpps.prison.api.model.InmateBasicDetails;
 import uk.gov.justice.hmpps.prison.api.model.InmateDetail;
+import uk.gov.justice.hmpps.prison.api.model.LatestBooking;
 import uk.gov.justice.hmpps.prison.api.model.NewAppointment;
 import uk.gov.justice.hmpps.prison.api.model.OffenceDetail;
 import uk.gov.justice.hmpps.prison.api.model.OffenceHistoryDetail;
@@ -796,5 +797,14 @@ public class BookingResource {
         final Set<String> outcomeReasonCodes
     ) {
         return bookingService.getOffenderCourtEventOutcomes(bookingIds, outcomeReasonCodes);
+    }
+
+    // Temporary. See https://dsdmoj.atlassian.net/browse/CRS-2947
+    @Operation(summary = "Latest booking ids for offenders.", description = "Returns one result for each offender number in the request, in the same order. Requires PRISON_API__LATEST_BOOKING__RO.", deprecated = true)
+    @PostMapping("/latest-booking-ids")
+    @PreAuthorize("hasRole('PRISON_API__LATEST_BOOKING__RO')")
+    @Deprecated(forRemoval = true)
+    public List<LatestBooking> getLatestBookingIds(@RequestBody final List<String> offenderNos) {
+        return bookingService.getLatestBookingIds(offenderNos);
     }
 }
