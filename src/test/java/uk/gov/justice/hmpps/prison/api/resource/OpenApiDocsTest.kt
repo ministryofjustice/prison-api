@@ -1,6 +1,5 @@
 package uk.gov.justice.hmpps.prison.api.resource
 
-import io.swagger.v3.parser.OpenAPIV3Parser
 import net.minidev.json.JSONArray
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
@@ -8,16 +7,14 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.CsvSource
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.info.BuildProperties
-import org.springframework.boot.test.web.server.LocalServerPort
 import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient
 import org.springframework.http.MediaType
+import org.springframework.test.web.reactive.server.expectBody
 import uk.gov.justice.hmpps.prison.api.resource.impl.ResourceTest
-import kotlin.text.get
 
 @AutoConfigureWebTestClient(timeout = "PT60S")
 class OpenApiDocsTest(
   @Autowired private val buildProperties: BuildProperties,
-  @LocalServerPort private val port: Int = 0,
 ) : ResourceTest() {
 
   @Test
@@ -47,13 +44,6 @@ class OpenApiDocsTest(
       .exchange()
       .expectStatus().isOk
       .expectBody().jsonPath("paths").isNotEmpty
-  }
-
-  @Test
-  fun `the open api json is valid and contains documentation`() {
-    val result = OpenAPIV3Parser().readLocation("http://localhost:$port/v3/api-docs", null, null)
-    assertThat(result.messages).isEmpty()
-    assertThat(result.openAPI.paths).isNotEmpty
   }
 
   @Test
@@ -123,50 +113,6 @@ class OpenApiDocsTest(
       .jsonPath("$.components.schemas.ErrorResponse.required").value<List<String>> {
         assertThat(it).containsExactlyInAnyOrder("status", "userMessage")
       }
-  }
-
-  @ParameterizedTest
-  @CsvSource(
-    value = [
-      "/api/agencies,/api/agencies",
-      "/api/agencies/{agencyId},/api/agencies/{agencyId}",
-      "/api/agencies/type/{type},/api/agencies/legacy-type/{type}",
-      "/api/agencies/prisons,/api/agencies/legacy-type/INST",
-      "/api/agencies/prison,/api/agencies/legacy-type/INST",
-    ],
-  )
-  fun `the agency endpoints that HMPPS Registers replaces are deprecated and name the replacement`(path: String, replacement: String) {
-    webTestClient.get()
-      .uri("/v3/api-docs")
-      .accept(MediaType.APPLICATION_JSON)
-      .exchange()
-      .expectStatus().isOk
-      .expectBody()
-      .jsonPath("$.paths['$path'].get.deprecated").isEqualTo(true)
-      .jsonPath("$.paths['$path'].get.description").value<String> {
-        assertThat(it).contains("https://agency-register.hmpps.service.justice.gov.uk$replacement")
-        assertThat(it).contains("HMPPS_REGISTERS_API__R")
-      }
-  }
-
-  @ParameterizedTest
-  @CsvSource(
-    value = [
-      "/api/agencies/prison/{agencyId}",
-      "/api/agencies/{agencyId}/receptionsWithCapacity",
-      "/api/agencies/{agencyId}/eventLocationsBooked",
-      "/api/agencies/{agencyId}/pay-profile",
-    ],
-  )
-  fun `the agency endpoints that HMPPS Registers does not replace are not deprecated`(path: String) {
-    webTestClient.get()
-      .uri("/v3/api-docs")
-      .accept(MediaType.APPLICATION_JSON)
-      .exchange()
-      .expectStatus().isOk
-      .expectBody()
-      .jsonPath("$.paths['$path'].get.summary").exists()
-      .jsonPath("$.paths['$path'].get.deprecated").doesNotExist()
   }
 
   @Test

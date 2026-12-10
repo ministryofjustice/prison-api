@@ -1,5 +1,5 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.3"
   kotlin("plugin.spring") version "2.4.21"
   kotlin("plugin.jpa") version "2.4.21"
   kotlin("plugin.lombok") version "2.4.21"
@@ -34,11 +34,7 @@ dependencies {
   implementation("org.ehcache:ehcache:3.12.0")
   runtimeOnly("com.zaxxer:HikariCP")
 
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
-  // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-  constraints {
-    implementation("org.webjars:swagger-ui:5.34.1")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
   implementation("org.apache.commons:commons-lang3:3.22.0")
   implementation("commons-io:commons-io:2.22.0")
@@ -65,18 +61,14 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-cache-test")
   testImplementation("org.springframework.boot:spring-boot-resttestclient")
   testImplementation("org.springframework.boot:spring-boot-restclient")
-  testImplementation("io.rest-assured:rest-assured:6.3.0")
-  testImplementation("io.rest-assured:json-schema-validator:6.3.0")
-  testImplementation("io.rest-assured:spring-mock-mvc:6.3.0")
+  testImplementation("io.rest-assured:rest-assured:7.0.0")
+  testImplementation("io.rest-assured:json-schema-validator:7.0.0")
+  testImplementation("io.rest-assured:spring-mock-mvc:7.0.0")
   testImplementation("org.springframework.security:spring-security-test")
   testImplementation("com.google.code.gson:gson:2.15.0")
 
   testImplementation("org.wiremock:wiremock:3.13.2")
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")
-  testImplementation("io.swagger.parser.v3:swagger-parser:2.1.49") {
-    exclude(group = "io.swagger.core.v3")
-  }
-  testImplementation("io.swagger.core.v3:swagger-core-jakarta:2.2.56")
   testImplementation("commons-beanutils:commons-beanutils:1.11.0")
   testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.65.0")
 
