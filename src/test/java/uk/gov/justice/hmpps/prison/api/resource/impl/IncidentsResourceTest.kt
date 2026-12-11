@@ -1,7 +1,6 @@
 package uk.gov.justice.hmpps.prison.api.resource.impl
 
 import org.assertj.core.api.Assertions.assertThat
-import org.joda.time.LocalDate
 import org.junit.jupiter.api.ClassOrderer
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Nested
@@ -17,6 +16,7 @@ import uk.gov.justice.hmpps.prison.api.model.questionnaire.CreateIncidentTypeCon
 import uk.gov.justice.hmpps.prison.api.model.questionnaire.PrisonerRoleRequest
 import uk.gov.justice.hmpps.prison.api.model.questionnaire.QuestionRequest
 import uk.gov.justice.hmpps.prison.api.model.questionnaire.UpdateIncidentTypeConfigurationRequest
+import java.time.LocalDate
 
 @TestClassOrder(ClassOrderer.OrderAnnotation::class)
 class IncidentsResourceTest : ResourceTest() {
@@ -434,7 +434,7 @@ class IncidentsResourceTest : ResourceTest() {
             "incidentType": "ASSAULT",
             "incidentTypeDescription": "Changed incident type description",
             "active": false,
-            "expiryDate": "${LocalDate.now().toString("yyyy-MM-dd")}",
+            "expiryDate": "${LocalDate.now()}",
             "prisonerRoles": [
               {
                 "prisonerRole": "FIGHT",
