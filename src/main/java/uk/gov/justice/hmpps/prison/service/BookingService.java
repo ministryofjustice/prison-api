@@ -504,12 +504,7 @@ public class BookingService {
         if (offenderNos == null || offenderNos.isEmpty() || offenderNos.size() > 1000) {
             throw BadRequestException.withMessage("Between 1 and 1000 offender numbers must be supplied.");
         }
-        final var found = new HashMap<String, Long>();
-        bookingRepository.getLatestBookingIdsByOffenderNos(offenderNos)
-            .forEach(booking -> found.put(booking.getOffenderNo(), booking.getBookingId()));
-        return offenderNos.stream()
-            .map(offenderNo -> new LatestBooking(offenderNo, found.get(offenderNo)))
-            .toList();
+        return bookingRepository.getLatestBookingIdsByOffenderNos(offenderNos);
     }
 
 

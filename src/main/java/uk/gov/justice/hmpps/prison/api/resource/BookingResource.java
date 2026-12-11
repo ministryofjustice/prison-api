@@ -799,10 +799,17 @@ public class BookingResource {
         return bookingService.getOffenderCourtEventOutcomes(bookingIds, outcomeReasonCodes);
     }
 
-    // Temporary. See https://dsdmoj.atlassian.net/browse/CRS-2947
-    @Operation(summary = "Latest booking ids for offenders.", description = "Returns one result for each offender number in the request, in the same order. Requires PRISON_API__LATEST_BOOKING__RO.", deprecated = true)
+    @Operation(
+            summary = "Latest booking ids for offenders.",
+            description = "Temporary endpoint for CRDS, while it looks up the latest NOMIS booking id in bulk (used for determining release-dates). " +
+                    "Returns the offenders that have a latest booking. " +
+                    "Offenders that are not known or have no booking are omitted. Requires PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO. " +
+                    "Deprecated because it will be removed once CRDS no longer needs a NOMIS booking id to look up release dates",
+            deprecated = true,
+            hidden = true
+    )
     @PostMapping("/latest-booking-ids")
-    @PreAuthorize("hasRole('PRISON_API__LATEST_BOOKING__RO')")
+    @PreAuthorize("hasRole('PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO')")
     @Deprecated(forRemoval = true)
     public List<LatestBooking> getLatestBookingIds(@RequestBody final List<String> offenderNos) {
         return bookingService.getLatestBookingIds(offenderNos);

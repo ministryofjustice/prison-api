@@ -2708,9 +2708,9 @@ class BookingResourceIntTest : ResourceTest() {
   @DisplayName("POST /api/bookings/latest-booking-ids")
   inner class LatestBookingIds {
     @Test
-    fun `returns the latest booking id and null when there is no booking`() {
+    fun `returns the latest booking id and omits an offender with no booking`() {
       val bookings = webTestClient.post().uri("/api/bookings/latest-booking-ids")
-        .headers(setClientAuthorisation(listOf("ROLE_PRISON_API__LATEST_BOOKING__RO")))
+        .headers(setClientAuthorisation(listOf("ROLE_PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO")))
         .header("Content-Type", APPLICATION_JSON_VALUE)
         .bodyValue(listOf("A1234AA", "A1234AB", "Z9999ZZ", "A1234AA"))
         .exchange()
@@ -2718,18 +2718,16 @@ class BookingResourceIntTest : ResourceTest() {
         .expectBodyList<LatestBooking>()
         .returnResult().responseBody
 
-      assertThat(bookings).containsExactly(
+      assertThat(bookings).containsExactlyInAnyOrder(
         LatestBooking("A1234AA", -1),
         LatestBooking("A1234AB", -2),
-        LatestBooking("Z9999ZZ", null),
-        LatestBooking("A1234AA", -1),
       )
     }
 
     @Test
     fun `rejects if list isnt between 1 and 1000`() {
       webTestClient.post().uri("/api/bookings/latest-booking-ids")
-        .headers(setClientAuthorisation(listOf("ROLE_PRISON_API__LATEST_BOOKING__RO")))
+        .headers(setClientAuthorisation(listOf("ROLE_PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO")))
         .header("Content-Type", APPLICATION_JSON_VALUE)
         .bodyValue(emptyList<String>())
         .exchange()
