@@ -646,6 +646,16 @@ enum class BookingRepositorySql(val sql: String) {
     """,
   ),
 
+  GET_LATEST_BOOKING_IDS_BY_OFFENDER_NOS(
+    """
+        SELECT O.OFFENDER_ID_DISPLAY OFFENDER_NO,
+               OB.OFFENDER_BOOK_ID BOOKING_ID
+        FROM OFFENDERS O
+        INNER JOIN OFFENDER_BOOKINGS OB ON OB.OFFENDER_ID = O.OFFENDER_ID AND OB.BOOKING_SEQ = 1
+        WHERE O.OFFENDER_ID_DISPLAY IN (:offenderNos)
+    """,
+  ),
+
   FIND_VO_PVO_BALANCE_DETAILS(
     """
         SELECT OVB.REMAINING_VO, 

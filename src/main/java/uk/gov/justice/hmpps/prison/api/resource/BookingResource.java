@@ -48,6 +48,7 @@ import uk.gov.justice.hmpps.prison.api.model.ErrorResponse;
 import uk.gov.justice.hmpps.prison.api.model.FixedTermRecallDetails;
 import uk.gov.justice.hmpps.prison.api.model.InmateBasicDetails;
 import uk.gov.justice.hmpps.prison.api.model.InmateDetail;
+import uk.gov.justice.hmpps.prison.api.model.LatestBooking;
 import uk.gov.justice.hmpps.prison.api.model.NewAppointment;
 import uk.gov.justice.hmpps.prison.api.model.OffenceDetail;
 import uk.gov.justice.hmpps.prison.api.model.OffenceHistoryDetail;
@@ -796,5 +797,21 @@ public class BookingResource {
         final Set<String> outcomeReasonCodes
     ) {
         return bookingService.getOffenderCourtEventOutcomes(bookingIds, outcomeReasonCodes);
+    }
+
+    @Operation(
+            summary = "Latest booking ids for offenders.",
+            description = "Temporary endpoint for CRDS, while it looks up the latest NOMIS booking id in bulk (used for determining release-dates). " +
+                    "Returns the offenders that have a latest booking. " +
+                    "Offenders that are not known or have no booking are omitted. Requires PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO. " +
+                    "Deprecated because it will be removed once CRDS no longer needs a NOMIS booking id to look up release dates",
+            deprecated = true,
+            hidden = true
+    )
+    @PostMapping("/latest-booking-ids")
+    @PreAuthorize("hasRole('PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO')")
+    @Deprecated(forRemoval = true)
+    public List<LatestBooking> getLatestBookingIds(@RequestBody final List<String> offenderNos) {
+        return bookingService.getLatestBookingIds(offenderNos);
     }
 }

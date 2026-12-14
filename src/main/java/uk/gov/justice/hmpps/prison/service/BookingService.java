@@ -24,6 +24,7 @@ import uk.gov.justice.hmpps.prison.api.model.BookingActivity;
 import uk.gov.justice.hmpps.prison.api.model.BookingSentenceAndRecallTypes;
 import uk.gov.justice.hmpps.prison.api.model.CourtCase;
 import uk.gov.justice.hmpps.prison.api.model.CourtEventOutcome;
+import uk.gov.justice.hmpps.prison.api.model.LatestBooking;
 import uk.gov.justice.hmpps.prison.api.model.OffenceDetail;
 import uk.gov.justice.hmpps.prison.api.model.OffenceHistoryDetail;
 import uk.gov.justice.hmpps.prison.api.model.OffenderContact;
@@ -497,6 +498,13 @@ public class BookingService {
     // FOR INTERNAL USE - ONLY CALL FROM SERVICE LAYER
     public OffenderSummary getLatestBookingByOffenderNo(final String offenderNo) {
         return bookingRepository.getLatestBookingByOffenderNo(offenderNo).orElseThrow(EntityNotFoundException.withId(offenderNo));
+    }
+
+    public List<LatestBooking> getLatestBookingIds(final List<String> offenderNos) {
+        if (offenderNos == null || offenderNos.isEmpty() || offenderNos.size() > 1000) {
+            throw BadRequestException.withMessage("Between 1 and 1000 offender numbers must be supplied.");
+        }
+        return bookingRepository.getLatestBookingIdsByOffenderNos(offenderNos);
     }
 
 

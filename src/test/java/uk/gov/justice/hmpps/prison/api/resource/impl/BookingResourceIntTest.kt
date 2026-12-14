@@ -18,6 +18,7 @@ import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.web.reactive.server.expectBodyList
 import uk.gov.justice.hmpps.prison.api.model.BookingActivity
 import uk.gov.justice.hmpps.prison.api.model.ErrorResponse
+import uk.gov.justice.hmpps.prison.api.model.LatestBooking
 import uk.gov.justice.hmpps.prison.api.model.NewAppointment
 import uk.gov.justice.hmpps.prison.api.model.ScheduledEvent
 import uk.gov.justice.hmpps.prison.api.model.UpdateAttendanceBatch
@@ -2700,6 +2701,37 @@ class BookingResourceIntTest : ResourceTest() {
         .jsonPath("[0].lastName").isEqualTo("THOMSON")
         .jsonPath("[1].firstName").isEqualTo("CHARLEY")
         .jsonPath("[1].lastName").isEqualTo("THOMPSON")
+    }
+  }
+
+  @Nested
+  @DisplayName("POST /api/bookings/latest-booking-ids")
+  inner class LatestBookingIds {
+    @Test
+    fun `returns the latest booking id and omits an offender with no booking`() {
+      val bookings = webTestClient.post().uri("/api/bookings/latest-booking-ids")
+        .headers(setClientAuthorisation(listOf("ROLE_PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO")))
+        .header("Content-Type", APPLICATION_JSON_VALUE)
+        .bodyValue(listOf("A1234AA", "A1234AB", "Z9999ZZ", "A1234AA"))
+        .exchange()
+        .expectStatus().isOk
+        .expectBodyList<LatestBooking>()
+        .returnResult().responseBody
+
+      assertThat(bookings).containsExactlyInAnyOrder(
+        LatestBooking("A1234AA", -1),
+        LatestBooking("A1234AB", -2),
+      )
+    }
+
+    @Test
+    fun `rejects if list isnt between 1 and 1000`() {
+      webTestClient.post().uri("/api/bookings/latest-booking-ids")
+        .headers(setClientAuthorisation(listOf("ROLE_PRISON_API__CRDS_ONLY_LATEST_BOOKING__RO")))
+        .header("Content-Type", APPLICATION_JSON_VALUE)
+        .bodyValue(emptyList<String>())
+        .exchange()
+        .expectStatus().isBadRequest
     }
   }
 }

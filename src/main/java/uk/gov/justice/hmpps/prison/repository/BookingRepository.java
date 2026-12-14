@@ -15,6 +15,7 @@ import org.springframework.jdbc.core.SqlParameterValue;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Repository;
 import org.springframework.util.CollectionUtils;
+import uk.gov.justice.hmpps.prison.api.model.LatestBooking;
 import uk.gov.justice.hmpps.prison.api.model.OffenderSentenceCalculation;
 import uk.gov.justice.hmpps.prison.api.model.OffenderSentenceDetailDto;
 import uk.gov.justice.hmpps.prison.api.model.OffenderSummary;
@@ -656,6 +657,13 @@ public class BookingRepository extends RepositoryBase {
         }
 
         return Optional.ofNullable(summary).map(OffenderSummaryDto::toOffenderSummary);
+    }
+
+    public List<LatestBooking> getLatestBookingIdsByOffenderNos(final List<String> offenderNos) {
+        return jdbcTemplate.query(
+            BookingRepositorySql.GET_LATEST_BOOKING_IDS_BY_OFFENDER_NOS.getSql(),
+            createParams("offenderNos", offenderNos),
+            new DataClassByColumnRowMapper<>(LatestBooking.class));
     }
 
     public List<OffenderSentenceCalculation> getOffenderSentenceCalculations(final Set<String> agencyIds) {
