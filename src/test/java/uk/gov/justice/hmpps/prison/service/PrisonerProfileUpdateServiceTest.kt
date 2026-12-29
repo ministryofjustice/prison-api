@@ -1347,6 +1347,22 @@ class PrisonerProfileUpdateServiceTest {
     }
 
     @Test
+    internal fun `leaves out a secondary language whose code is not in the reference data`() {
+      val booking = mock<OffenderBooking>()
+      val languages = listOf(
+        OffenderLanguage.builder().type("SEC").code("OLD").build(),
+        OffenderLanguage.builder().type("SEC").referenceCode(LanguageReferenceCode("SPA", "Spanish")).build(),
+      )
+      whenever(offenderBookingRepository.findLatestOffenderBookingByNomsId(PRISONER_NUMBER))
+        .thenReturn(Optional.of(booking))
+      whenever(offenderLanguageRepository.findByOffenderBookId(booking.bookingId)).thenReturn(languages)
+
+      val result = prisonerProfileUpdateService.getCommunicationNeeds(PRISONER_NUMBER)
+
+      assertThat(result.secondaryLanguages.map { it.language.code }).containsExactly("SPA")
+    }
+
+    @Test
     internal fun `throws exception when there isn't a booking for the offender`() {
       whenever(offenderBookingRepository.findLatestOffenderBookingByNomsId(PRISONER_NUMBER))
         .thenReturn(Optional.empty())
