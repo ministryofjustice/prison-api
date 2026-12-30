@@ -650,7 +650,7 @@ class PrisonerProfileUpdateService(
     .maxByOrNull { it.referenceCode.description }?.interpreterRequestedFlag?.equals("Y", ignoreCase = true)
 
   private fun getSecondaryLanguages(languages: List<OffenderLanguage>): List<CorePersonSecondaryLanguage> = languages
-    .filter { it.type.equals(SEC_LANGUAGE_TYPE, ignoreCase = true) }
+    .filter { it.type.equals(SEC_LANGUAGE_TYPE, ignoreCase = true) && it.referenceCode != null }
     .map {
       CorePersonSecondaryLanguage(
         language = it.referenceCode.toReferenceDataValue(),
