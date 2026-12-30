@@ -1,8 +1,8 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
-  kotlin("plugin.spring") version "2.4.21"
-  kotlin("plugin.jpa") version "2.4.21"
-  kotlin("plugin.lombok") version "2.4.21"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
+  kotlin("plugin.spring") version "2.5.0"
+  kotlin("plugin.jpa") version "2.5.0"
+  kotlin("plugin.lombok") version "2.5.0"
 }
 
 configurations {
@@ -61,16 +61,16 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-cache-test")
   testImplementation("org.springframework.boot:spring-boot-resttestclient")
   testImplementation("org.springframework.boot:spring-boot-restclient")
-  testImplementation("io.rest-assured:rest-assured:7.0.0")
-  testImplementation("io.rest-assured:json-schema-validator:7.0.0")
-  testImplementation("io.rest-assured:spring-mock-mvc:7.0.0")
+  testImplementation("io.rest-assured:rest-assured:7.0.1")
+  testImplementation("io.rest-assured:json-schema-validator:7.0.1")
+  testImplementation("io.rest-assured:spring-mock-mvc:7.0.1")
   testImplementation("org.springframework.security:spring-security-test")
   testImplementation("com.google.code.gson:gson:2.15.0")
 
-  testImplementation("org.wiremock:wiremock:3.13.2")
+  testImplementation("org.wiremock:wiremock:3.13.3")
   testImplementation("net.javacrumbs.json-unit:json-unit-assertj:6.4.1")
   testImplementation("commons-beanutils:commons-beanutils:1.11.0")
-  testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.65.0")
+  testImplementation("io.opentelemetry:opentelemetry-sdk-testing:1.68.0")
 
   testCompileOnly("org.projectlombok:lombok:1.18.48")
 }
