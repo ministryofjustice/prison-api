@@ -13,4 +13,6 @@ public interface ProfileTypeRepository extends CrudRepository<ProfileType, Strin
     Optional<ProfileType> findByTypeAndCategoryAndActive(String type, String category, boolean active);
 
     Optional<ProfileType> findByTypeAndCategory(String type, String category);
+
+    Optional<ProfileType> findByType(String type);
 }
